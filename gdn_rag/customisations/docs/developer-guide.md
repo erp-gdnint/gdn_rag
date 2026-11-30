@@ -30,7 +30,7 @@ The app name is `gdn_rag`. It does **not** change any other app.
 - The user can pick another course, or "All courses".
 - It answers only from the course text. It shows the **sources**.
 - It uses many AI models. It tries them **one by one**. The first one that works answers.
-- It works in the LMS (`/lms`) and in Desk (`/app`).
+- It works only in the LMS (`/lms`). It is not shown in Desk (`/app`).
 - If the LMS app is not installed, nothing breaks. The chat just does not show.
 
 ---
@@ -250,7 +250,7 @@ The `--user` option is important. The answer depends on **who** asks.
 
 ## 9. Use the chat window
 
-1. Open an LMS page (`/lms/...`), or a Desk page.
+1. Open an LMS page (`/lms/...`).
 2. Press **Ctrl + Alt + I**, or click the round button.
 3. Type a question. Press **Enter**. (**Shift + Enter** makes a new line.)
 4. Click **Stop** if you want to stop the answer.
@@ -322,7 +322,7 @@ Example:
     "allowed_roles": ["LMS Student", "Course Creator"],
     "shortcut": { "code": "KeyK" },
     "chat": { "hourly_limit_per_user": 30 },
-    "surfaces": { "desk": false }
+    "surfaces": { "lms": true }
   }
 }
 ```
@@ -333,7 +333,7 @@ The most useful settings:
 |---|---|
 | `enabled` | `false` turns the whole helper off. |
 | `allowed_roles` | Only these roles can use the chat. Empty means all logged-in users. |
-| `surfaces.lms` / `surfaces.desk` | Show the chat in `/lms` or in `/app`. |
+| `surfaces.lms` | Show the chat in `/lms`. (There is no Desk chat.) |
 | `shortcut` | Change the key. Some keyboards use Ctrl+Alt as "AltGr". Then pick another key. |
 | `chat.hourly_limit_per_user` | Max questions per hour. `0` means no limit. |
 | `chat.not_found_message` | The text when nothing is found. |
@@ -362,9 +362,7 @@ All files are in `apps/gdn_rag/gdn_rag/`.
 | `rag/answer.py` | The whole answer flow. |
 | `api/chat.py` | The web API for the chat window. |
 | `web/inject.py` | Puts the chat script into `/lms` pages. |
-| `web/boot.py` | Gives settings to Desk pages. |
 | `public/js/gdn_rag_widget.js` | The chat window (one file, no build step). |
-| `public/js/gdn_rag_loader.js` | A tiny file for Desk. It loads the chat window with a version in the address. |
 | `rag/log.py` | Loggers with the right level (Frappe hides warnings on a production server). |
 | `commands/__init__.py` | The `bench gdn-rag ...` commands. |
 | `rag_config/*.json` | Default settings and the example models file. |
@@ -445,7 +443,6 @@ it, but it is not in v1.
 | Problem | Why | Fix |
 |---|---|---|
 | The chat button does not show in `/lms` | The user is a guest, the LMS app is missing, or the setting is off | Log in. Run `gdn-rag status` and check "Sources". Check `enabled`, `surfaces.lms`, `allowed_roles`. |
-| The chat button does not show in Desk | Same as above | Same. Then reload the page with Ctrl+Shift+R. |
 | "The assistant is not configured yet." | No `providers.json`, or no model is enabled | Do section 6. |
 | The answer never comes. It says "Waiting for a background worker..." | No worker is running | Run `bench start` or `bench worker`. |
 | "The assistant is temporarily unavailable." | Every model failed | Run `gdn-rag test-providers`. Check keys and addresses. |

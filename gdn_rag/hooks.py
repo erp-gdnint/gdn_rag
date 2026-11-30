@@ -5,13 +5,8 @@ app_description = "RAG for gdn apps"
 app_email = "erp@gdn.int"
 app_license = "mit"
 
-# Chat widget on Desk pages. Desk loads a tiny loader, which loads the widget with a version in its URL
-# (static files are cached for 12 hours). On /lms pages the widget is added by web/inject.py instead,
-# because the LMS page is a standalone Vue app that ignores these includes.
-app_include_js = ["/assets/gdn_rag/js/gdn_rag_loader.js"]
-
-# Settings for the widget (nothing secret)
-extend_bootinfo = "gdn_rag.web.boot.extend_bootinfo"
+# The chat widget is shown only on /lms pages (added by web/inject.py). It is deliberately NOT loaded in
+# Desk (/app): no app_include_js, no extend_bootinfo.
 
 # Add the widget script to /lms pages
 after_request = ["gdn_rag.web.inject.after_request"]

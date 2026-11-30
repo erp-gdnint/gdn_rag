@@ -86,7 +86,7 @@ Example override in `site_config.json`:
 | Key | Default | Meaning |
 |---|---|---|
 | `enabled` | `true` | Master switch. |
-| `surfaces.desk` / `surfaces.lms` | `true` | Show the widget in Desk (`/app`) / in the LMS portal (`/lms`). |
+| `surfaces.lms` | `true` | Show the widget in the LMS portal (`/lms`). The widget is never loaded in Desk (`/app`). |
 | `allowed_roles` | `[]` | Empty = every logged-in user. Otherwise the user needs one of these roles. |
 | `shortcut` | Ctrl+Alt+I | `ctrl`, `alt`, `shift`, and `code` (a `KeyboardEvent.code` such as `KeyI`). On some keyboards Ctrl+Alt is AltGr; pick another key if it types a character. |
 | `show_launcher` | `true` | The round button. |

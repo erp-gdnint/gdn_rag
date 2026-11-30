@@ -1,6 +1,6 @@
 {
 	"enabled": true,
-	"surfaces": { "desk": true, "lms": true },
+	"surfaces": { "lms": true },
 	"allowed_roles": [],
 	"shortcut": { "ctrl": true, "alt": true, "shift": false, "code": "KeyI" },
 	"show_launcher": true,

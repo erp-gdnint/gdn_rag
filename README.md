@@ -3,7 +3,7 @@
 A chat helper that answers questions **only from your indexed content**, with links to the sources.
 v1 indexes the courses and lessons of the **Frappe LMS** app. It does not change any other app.
 
-- Opens with **Ctrl + Alt + I** or a round button at the bottom right (in `/lms` and in Desk).
+- Opens with **Ctrl + Alt + I** or a round button at the bottom right (only in `/lms`, not in Desk).
 - A floating window you can **move** and **resize**. It can also dock to the right side.
 - Knows the course or lesson that is open. Follows the LMS access rules (enrolled, instructor, moderator).
 - Tries your AI models one by one (local server first, then Gemini / OpenAI / Claude ...).
@@ -23,6 +23,7 @@ bench --site <site> gdn-rag status
 
 | File | For |
 |---|---|
+| `new-server-setup.md` | Step-by-step setup on a new server (knowledge files + Gemini key). |
 | `developer-guide.md` | Start here. Simple English. Setup, models, commands, problems and fixes. |
 | `configuration.md` | All settings, `providers.json`, keys, logs. |
 | `adding-a-source.md` | How to add another content source. |
